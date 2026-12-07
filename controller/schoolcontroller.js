@@ -8,6 +8,7 @@ const regipost=async(req,res)=>{
     // console.log(req.body)
     if(name==""||password==""||email==""){
         console.log('data invalid')
+        
       return  res.status(500).json({
             success:false,
             message:'Enter Your Field'

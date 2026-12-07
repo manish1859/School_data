@@ -11,6 +11,7 @@ const updateTheme = async (req, res) => {
         if (req.file) {
             updateData.logo = req.file.filename; 
         }
+        
 
         const data = await setting.findByIdAndUpdate(
             id,

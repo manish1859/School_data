@@ -16,6 +16,7 @@ const school=new Schema({
         type:String,
         require:true
     },
+    
     phone:{
         type:Number,
         default:null

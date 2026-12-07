@@ -10,6 +10,7 @@ const feeSchema = new mongoose.Schema(
     student_id: {
       type:String,
       require:true
+      
     },
     fullName: {
         type:String,

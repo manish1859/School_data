@@ -6,6 +6,7 @@ const createFees = async (req, res) => {
     try {
         const { student_id, amount, paymentMode } = req.body;
 
+        
         const student = await school_data.findOne({ student_id });
 
         if (!student) {

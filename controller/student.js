@@ -10,6 +10,7 @@ const student_identify = async (req, res) => {
             formNumber, gender, tax, permanent, parentContact,
             passingYear, admissionBy, feesBy
         } = req.body;
+        
 
         if (!fullName || !email || !course || !contact) {
             return res.status(400).json({

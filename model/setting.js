@@ -19,5 +19,6 @@ const settingSchema = new Schema(
     }, { timestamps: true }
 )
 
+
 const setting=mongoose.model('Setting',settingSchema);
 module.exports=setting;

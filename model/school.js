@@ -19,6 +19,7 @@ const schollSchema = new Schema(
         },
         scholarship: {
             type: Number,
+            
             require: true
         },
         category: {

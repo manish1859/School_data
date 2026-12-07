@@ -9,6 +9,7 @@ const course_data=async(req,res)=>{
         })
     }
 
+    
     const coursedata=await coursetype.create({name,totalfees,duration,description})
     
     return res.status(201).json({

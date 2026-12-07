@@ -14,6 +14,7 @@ const courseSchema=new Schema({
         require:true
     },
     description:{
+        
         type:String,
         require:true
     }
