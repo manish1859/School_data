@@ -87,9 +87,10 @@ const loginpost=async(req,res)=>{
         })
     }    
     const payload={
-        _id:ac._id
+        _id:ac._id,
+        email:ac.email,
+        name:ac.name
     }
-    // const token=jwt.sign(payload,'Seceretkey',{expiresIn:'1m'})
     const token=jwt.sign(payload,'Seceretkey')
     ac.token=token
     await ac.save()
@@ -97,7 +98,13 @@ const loginpost=async(req,res)=>{
     return res.status(200).json({
         success:true,
         message:'welcome,login',
-        token
+        token,
+        user: {
+            id: ac._id,
+            name: ac.name,
+            email: ac.email,
+            role: ac.role || 'admin'
+        }
     })
 }
 

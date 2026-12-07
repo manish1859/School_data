@@ -15,57 +15,43 @@ const createFees = async (req, res) => {
             });
         }
 
+        const generatedInvoice = `INV-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+
         const fee = await Fees.create({
             studentId: student._id,
             student_id: student.student_id,
             fullName: student.fullName,
             contact: student.contact,
-            amount,
-            totalAmount: student.fees,
-            description: req.body.description,
-            transactionId: req.body.transactionId,
-            paymentMode,
-            invoiceNumber
+            amount: Number(amount),
+            totalAmount: student.fees || student.finalAmount || 0,
+            description: req.body.description || "School Fee Payment",
+            transactionId: req.body.transactionId || `TXN${Date.now()}`,
+            paymentMode: paymentMode || "Cash",
+            invoiceNumber: req.body.invoiceNumber || generatedInvoice
         });
 
         return res.status(201).json({
             success: true,
             data: fee,
+            message: "Fee payment recorded successfully"
         });
 
     } catch (error) {
+        console.error("createFees error:", error);
         res.status(500).json({
+            success: false,
             message: error.message,
         });
     }
 };
 
 const getfees = async (req, res) => {
-    const { id } = req.params;
-
     try {
-        const studentFees = await Fees.find();
-
-        const studentData = await school_data.findOne({ studentId: id });
-
-        if (!studentFees || studentFees.length === 0) {
-            return res.status(404).json({
-                success: false,
-                message: "Fees data not found"
-            });
-        }
-
-        if (!studentData) {
-            return res.status(404).json({
-                success: false,
-                message: "Student image not found"
-            });
-        }
+        const studentFees = await Fees.find().sort({ createdAt: -1 });
 
         return res.status(200).json({
             success: true,
-            data: studentFees,
-            image: studentData.image  
+            data: studentFees || []
         });
 
     } catch (error) {
@@ -82,7 +68,7 @@ const getStudentById = async (req, res) => {
   try {
     const { id } = req.params; 
 
-    const student = await school_data.findOne({ student_id: id }).select('fullName contact amount');
+    const student = await school_data.findOne({ student_id: id }).select('fullName contact fees finalAmount email course');
 
     if (!student) {
       return res.status(404).json({ success: false, message: "Student not found" });
@@ -100,21 +86,20 @@ const getStudentById = async (req, res) => {
 const invoiceupdate=async(req,res)=>{
     try {
         const{id}=req.params;
-        const updateinvoice=await Fees.findByIdAndUpdate(id,req.body,{new:true})
+        const updateinvoice=await Fees.findByIdAndUpdate(id,req.body,{new:true});
 
         return res.status(201).json({
             success:true,
             data:updateinvoice,
             message:"update successfully"
-        })
+        });
         
     } catch (error) {
         return res.status(500).json({
             success:false,
-            message:"Not updated  "
-        })
+            message:"Not updated"
+        });
     }
+};
 
-}
-
-module.exports = { createFees,getfees,getStudentById };
+module.exports = { createFees, getfees, getStudentById, invoiceupdate };
